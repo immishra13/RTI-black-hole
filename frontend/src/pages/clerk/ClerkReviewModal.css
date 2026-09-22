@@ -1,0 +1,144 @@
+.clerk-modal {
+  max-width: 680px;
+}
+
+.icon-clerk {
+  color: var(--brand-blue);
+}
+
+.ambiguity-banner-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background-color: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.icon-amber {
+  color: #D97706;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ambiguity-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #92400E;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.ambiguity-banner-box p {
+  font-size: 0.825rem;
+  color: #78350F;
+  line-height: 1.45;
+}
+
+.review-app-box {
+  background-color: #F8FAFC;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brand-border);
+}
+
+.app-subject-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.app-desc-snippet {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-review-summary-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brand-border);
+}
+
+.ai-review-summary-card.high {
+  background-color: var(--status-high-bg);
+  border-color: var(--status-high-border);
+}
+
+.ai-review-summary-card.ambiguous {
+  background-color: var(--status-med-bg);
+  border-color: var(--status-med-border);
+}
+
+.ai-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.825rem;
+  margin-bottom: 0.5rem;
+}
+
+.flex-align {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.recommended-dept-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--brand-navy);
+  margin-bottom: 0.25rem;
+}
+
+.ai-reasoning-snippet {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.alt-depts-preview {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+  padding-top: 0.5rem;
+}
+
+.alt-buttons-wrap {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.alt-dept-chip {
+  font-size: 0.775rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: #FFFFFF;
+  color: var(--brand-navy);
+  border: 1px solid #CBD5E1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.alt-dept-chip:hover, .alt-dept-chip.selected {
+  background-color: var(--brand-blue);
+  color: #FFFFFF;
+  border-color: var(--brand-blue);
+}
+
+.routing-decision-form {
+  border-top: 1px solid var(--brand-border);
+  padding-top: 1rem;
+}

@@ -1,0 +1,119 @@
+.response-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--status-high-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--brand-border);
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.response-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.response-icon {
+  color: var(--status-high-text);
+}
+
+.response-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.response-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.response-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.response-summary-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  background-color: #F8FAFC;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--brand-blue);
+}
+
+.response-remarks-text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.response-attachment-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  background-color: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: var(--radius-sm);
+}
+
+.attachment-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dl-icon {
+  color: var(--brand-blue);
+}
+
+.file-size {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.appeal-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #FFFBEB;
+  border: 1px solid var(--status-med-border);
+  border-radius: var(--radius-md);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.appeal-callout-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--status-med-text);
+}
+
+.appeal-callout-text p {
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+  color: #78350F;
+}
+
+.appeal-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}

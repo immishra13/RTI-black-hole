@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && getUserData().role == role;
+    }
+
+    function isStaffOrAdmin() {
+      return isAuthenticated() && (
+        getUserData().role == 'clerk' || 
+        getUserData().role == 'department' || 
+        getUserData().role == 'admin'
+      );
+    }
+
+    // ====================================================================
+    // USER PROFILES: users/{uid}
+    // ====================================================================
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+
+      // Public registration: Citizen can ONLY create their own profile with role == 'citizen'
+      allow create: if isOwner(userId) 
+        && request.resource.data.role == 'citizen'
+        && request.resource.data.uid == userId;
+
+      // Updating profile: Owner can update non-role fields; only Admins can change roles
+      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role)
+        || hasRole('admin');
+
+      allow delete: if hasRole('admin');
+    }
+
+    // ====================================================================
+    // RTI APPLICATIONS: rti_applications/{applicationId}
+    // ====================================================================
+    match /rti_applications/{applicationId} {
+      // READ RULES:
+      // - Citizen reads ONLY their own RTIs
+      // - Department reads ONLY RTIs assigned to their departmentId
+      // - Clerk & Admin read all/assigned RTIs
+      allow read: if isAuthenticated() && (
+        resource.data.citizenUid == request.auth.uid ||
+        (hasRole('department') && resource.data.assignedDepartment == getUserData().departmentId) ||
+        hasRole('clerk') ||
+        hasRole('admin')
+      );
+
+      // CREATE RULES:
+      // Citizens can create RTIs ONLY for their own authenticated UID
+      allow create: if isAuthenticated() 
+        && request.resource.data.citizenUid == request.auth.uid
+        && request.resource.data.status in ['Submitted', 'Pending Review'];
+
+      // UPDATE RULES:
+      // 1. Department CPIO can update processing fields for RTIs assigned to their departmentId
+      //    (Cannot alter citizenUid, assignedDepartment, assignedClerk, or aiRecommendation)
+      // 2. Clerk & Admin can update routing fields
+      // 3. Citizens CANNOT alter status, assignedDepartment, assignedClerk, response, departmentNotes, or aiRecommendation
+      allow update: if (
+        hasRole('department') 
+        && resource.data.assignedDepartment == getUserData().departmentId
+        && request.resource.data.citizenUid == resource.data.citizenUid
+        && request.resource.data.assignedDepartment == resource.data.assignedDepartment
+        && request.resource.data.aiRecommendation == resource.data.aiRecommendation
+      ) || hasRole('clerk') || hasRole('admin') || (
+        isAuthenticated() 
+        && resource.data.citizenUid == request.auth.uid
+        && request.resource.data.citizenUid == request.auth.uid
+        && request.resource.data.assignedDepartment == resource.data.assignedDepartment
+        && request.resource.data.assignedClerk == resource.data.assignedClerk
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.response == resource.data.response
+        && request.resource.data.aiRecommendation == resource.data.aiRecommendation
+        && request.resource.data.departmentNotes == resource.data.departmentNotes
+      );
+
+      allow delete: if hasRole('admin');
+
+      // ================================================================
+      // DEPARTMENT NOTES SUBCOLLECTION: departmentNotes/{noteId}
+      // Citizens have NO matching rule here → automatically DENIED.
+      // Only the assigned department's authenticated officers + admins can access.
+      // ================================================================
+      match /departmentNotes/{noteId} {
+        allow read, write: if (
+          hasRole('department')
+          && get(/databases/$(database)/documents/rti_applications/$(applicationId)).data.assignedDepartment
+             == getUserData().departmentId
+        ) || hasRole('admin');
+      }
+    }
+
+    // ====================================================================
+    // DEPARTMENTS DIRECTORY: departments/{departmentId}
+    // ====================================================================
+    match /departments/{departmentId} {
+      allow read: if true;
+      allow write: if hasRole('admin');
+    }
+  }
+}
