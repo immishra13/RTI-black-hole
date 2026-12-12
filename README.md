@@ -23,8 +23,6 @@ RTI Black Hole eliminates application delays caused by citizens unknowingly fili
 ```
 d:\RTI-MUSA\
 ├── frontend/
-│   ├── public/
-│   │   └── favicon.svg
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── common/       # Navbar, Footer, RoleSwitcherToolbar
@@ -32,7 +30,6 @@ d:\RTI-MUSA\
 │   │   │   └── routing/      # ProtectedRoute, RoleRoute
 │   │   ├── context/          # AuthContext.jsx, RtiContext.jsx
 │   │   ├── firebase/         # firebase.js (SDK config + mock fallback)
-│   │   ├── hooks/            # useAuth, useRti
 │   │   ├── pages/
 │   │   │   ├── admin/        # AdminDashboard, UserManagementPage, DepartmentManagementPage
 │   │   │   ├── citizen/      # CitizenDashboard, FileRtiPage, MyApplicationsPage, ApplicationDetailsPage
@@ -40,7 +37,7 @@ d:\RTI-MUSA\
 │   │   │   ├── department/   # DepartmentDashboard, CpioResponseModal
 │   │   │   └── public/       # LandingPage, HowItWorksPage, LoginPage, RegisterPage
 │   │   ├── routes/           # AppRoutes.jsx
-│   │   ├── services/         # api.js, authService.js, rtiService.js, clerkService.js, departmentService.js, aiService.js, mockDb.js
+│   │   ├── services/         # adminService.js, api.js, authService.js, rtiService.js, clerkService.js, departmentService.js, aiService.js, mockDb.js
 │   │   ├── styles/           # theme.css, global.css
 │   │   ├── App.jsx
 │   │   └── main.jsx
@@ -60,6 +57,8 @@ d:\RTI-MUSA\
 │   ├── .env.example
 │   └── requirements.txt
 │
+├── firestore.indexes.json
+├── firestore.rules
 ├── .gitignore
 └── README.md
 ```
